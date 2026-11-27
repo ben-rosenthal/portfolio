@@ -59,6 +59,12 @@ header.site .wrap { display: flex; align-items: center; justify-content: space-b
 nav.primary { display: flex; gap: 20px; flex-wrap: wrap; }
 nav.primary a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
 nav.primary a:hover { color: var(--accent); }
+/* Scroll position: the link for the section in view turns accent and gains an underline bar. */
+nav.primary a { position: relative; transition: color 200ms ease; }
+nav.primary a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px; background: var(--accent); transform: scaleX(0); transition: transform 220ms ease; }
+nav.primary a[aria-current] { color: var(--accent); }
+nav.primary a[aria-current]::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { nav.primary a, nav.primary a::after { transition: none; } }
 .wordmark { white-space: nowrap; }
 .wm-short { display: none; }
 @media (max-width: 560px) { nav.primary { gap: 16px; flex-wrap: nowrap; } nav.primary a { font-size: 0.9rem; } .wm-full { display: none; } .wm-short { display: inline; } }
@@ -224,7 +230,7 @@ footer .wrap { padding-block: 28px; display: flex; justify-content: space-betwee
   <div class="wrap">
     <a class="wordmark" href="#top" aria-label="Benjamin Rosenthal, back to top"><span class="wm-full">Benjamin Rosenthal</span><span class="wm-short" aria-hidden="true">BR</span></a>
     <nav class="primary" aria-label="Sections">
-      <a href="#about">About</a><a href="#journey">Journey</a><a href="#work">Work</a><a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#journey">Journey</a><a href="#work">Work</a><a href="#contact">Connect</a>
     </nav>
   </div>
 </header>
@@ -276,7 +282,7 @@ footer .wrap { padding-block: 28px; display: flex; justify-content: space-betwee
   <section class="section" id="contact">
     <div class="wrap contact-grid">
       <div>
-        <span class="eyebrow">Contact</span>
+        <span class="eyebrow">Connect</span>
         <h2 style="margin-top:12px">Let's talk.</h2>
       </div>
       <div class="actions">
@@ -582,6 +588,24 @@ function route() {
 }
 addEventListener("hashchange", route);
 route();
+
+// Nav scroll spy: mark the section the reader is in. Case studies count as Work; the hero marks nothing.
+const navLinks = [...document.querySelectorAll("nav.primary a")];
+const spyIds = navLinks.map(a => a.getAttribute("href").slice(1));
+function spy() {
+  let id = null;
+  if (!caseView.hidden) id = "work";
+  else if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id = spyIds[spyIds.length - 1];
+  else {
+    const line = innerHeight * 0.35;
+    for (const s of spyIds) { const el = document.getElementById(s); if (el && el.getBoundingClientRect().top <= line) id = s; }
+  }
+  navLinks.forEach((a, k) => spyIds[k] === id ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current"));
+}
+addEventListener("scroll", spy, { passive: true });
+addEventListener("resize", spy);
+addEventListener("hashchange", () => requestAnimationFrame(spy));
+spy();
 
 // Journey detail modal
 const modal = document.getElementById("stop-modal");
