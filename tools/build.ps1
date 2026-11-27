@@ -1,10 +1,9 @@
 # Builds the deployable site into .\docs (GitHub Pages serves that folder) from the single source page (portfolio-prototype.html).
-# Usage:  .\tools\build.ps1                                  (link-only, hidden from search engines)
-#         .\tools\build.ps1 -SiteUrl https://benjaminrosenthal.com   (once the domain is live)
+# Usage:  .\tools\build.ps1                                  (benjamin-rosenthal.com, hidden from search engines)
 #         .\tools\build.ps1 -Public                          (drop the noindex tag when ready to be found)
 # Keep this file ASCII-only: Windows PowerShell 5.1 misreads UTF-8 without a BOM.
 param(
-  [string]$SiteUrl = "",
+  [string]$SiteUrl = "https://benjamin-rosenthal.com",
   [switch]$Public
 )
 $ErrorActionPreference = "Stop"
