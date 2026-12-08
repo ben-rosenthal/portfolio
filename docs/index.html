@@ -97,6 +97,7 @@ section { scroll-margin-top: 72px; }
 .section { padding-block: 88px; border-top: 1px solid var(--rule); }
 .section-head { display: grid; gap: 10px; margin-bottom: 40px; }
 .section-head h2 { font-size: var(--step-3); }
+.section-head .lede { color: var(--muted); font-size: 1.1rem; max-width: 56ch; }
 
 /* Hero */
 .hero .wrap { padding-block: 72px 80px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; }
@@ -163,12 +164,15 @@ dialog.stop::backdrop { background: rgba(22, 12, 17, 0.55); backdrop-filter: blu
 .mclose:focus-visible { outline: 2px solid var(--bfg); outline-offset: 2px; }
 .mbody { padding: 26px 28px 30px; display: grid; gap: 22px; overflow-y: auto; border-top: 4px solid var(--b2); }
 .mbody section { display: grid; gap: 8px; }
-.mbody h4 { margin: 0; font-family: var(--font-mono); font-weight: 500; font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 10px; }
-.mbody h4::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--b); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 15%, transparent); }
+.mbody h4 { margin: 0; font-family: var(--font-mono); font-weight: 500; font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .mbody p { margin: 0; line-height: 1.65; }
 .mbody ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; line-height: 1.6; }
-.mbody .mlearn { background: color-mix(in srgb, var(--b) 12%, var(--raised)); border-left: 4px solid var(--b); border-radius: 0 6px 6px 0; padding: 16px 18px; }
-.mbody .mlearn p { font-family: var(--font-display); font-size: 1.12rem; line-height: 1.5; }
+.mbody li b { font-weight: 600; }
+.mlinks { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 4px; font-size: 0.95rem; }
+/* "What I learned" closes the modal as a takeaway: a divider with a short brand-colored bar, then the lesson in larger serif type. */
+.mbody .mlearn { position: relative; margin-top: 6px; padding-top: 24px; border-top: 1px solid var(--rule); gap: 10px; }
+.mbody .mlearn::before { content: ""; position: absolute; top: -2px; left: 0; width: 44px; height: 3px; border-radius: 2px; background: var(--b); }
+.mbody .mlearn p { font-family: var(--font-display); font-size: 1.28rem; line-height: 1.45; }
 @media (max-width: 560px) { .mband { padding: 20px 56px 20px 20px; } .mband img { width: 48px; height: 48px; } .mbody { padding: 22px 20px 26px; } }
 .jbody { padding: 26px 32px 30px; display: grid; gap: 14px; min-height: 290px; align-content: start; }
 .jcard .years { font-family: var(--font-mono); font-size: var(--step-1); color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -203,6 +207,7 @@ dialog.stop::backdrop { background: rgba(22, 12, 17, 0.55); backdrop-filter: blu
 .card .stat-label { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
 .card .more { font-size: 0.92rem; color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+.card:not(.lead):last-child:nth-child(even) { grid-column: 1 / -1; }
 @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } .card.lead { grid-template-columns: 1fr; } }
 
 /* Contact */
@@ -217,6 +222,22 @@ dialog.stop::backdrop { background: rgba(22, 12, 17, 0.55); backdrop-filter: blu
 .email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 0.95rem; color: var(--muted); }
 .email-row code { user-select: all; color: var(--ink); overflow-wrap: anywhere; }
 .copy { font: inherit; font-size: 0.82rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--rule); background: transparent; color: var(--accent); cursor: pointer; }
+.contact-form { display: grid; gap: 14px; margin-top: 28px; max-width: 520px; }
+.contact-form .form-lede { margin: 0; color: var(--muted); }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 0.92rem; font-weight: 600; }
+.field .opt { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; color: var(--muted); margin-left: 6px; }
+.field input, .field textarea { font: inherit; color: var(--ink); background: var(--raised); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; width: 100%; box-sizing: border-box; }
+.field textarea { resize: vertical; min-height: 120px; }
+.field input:focus-visible, .field textarea:focus-visible { border-color: var(--accent); outline-offset: 1px; }
+.field [aria-invalid="true"] { border-color: var(--signal, #B3261E); }
+.contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.contact-form .send { justify-self: start; min-width: 220px; }
+.contact-form .send[disabled] { opacity: 0.6; cursor: progress; }
+.form-status { margin: 0; min-height: 1.4em; font-size: 0.95rem; }
+.form-status.ok { color: var(--accent); }
+.form-status.err { color: var(--signal, #B3261E); }
+.form-draft { border: 1px dashed var(--rule); border-radius: 6px; padding: 10px 14px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); margin: 0; }
 @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
 
 footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: var(--step--1); }
@@ -239,10 +260,54 @@ footer .wrap { padding-block: 28px; display: flex; justify-content: space-betwee
 .case-body p { max-width: 68ch; }
 .case-body ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; max-width: 68ch; }
 .slot { border: 1px dashed var(--accent); border-radius: 6px; background: var(--accent-soft); color: var(--accent); padding: 40px 24px; text-align: center; font-family: var(--font-mono); font-size: 0.85rem; max-width: 100%; }
-.shot { margin: 0; display: grid; gap: 10px; }
-.shot img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; background: #FFFFFF; }
-.shot figcaption { color: var(--muted); font-size: 0.92rem; max-width: 68ch; }
-.shot .src { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.03em; margin-left: 6px; }
+/* Case-study visuals: screenshots, charts, and diagrams, each captioned with its source */
+.viz { margin: 8px 0 0; display: grid; gap: 10px; min-width: 0; }
+.viz figcaption { color: var(--muted); font-size: 0.92rem; max-width: 68ch; }
+.viz .src { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.03em; margin-left: 6px; white-space: nowrap; }
+.zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; background: #FFFFFF; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.pair-item { display: grid; gap: 6px; }
+.pair .slot { padding: 32px 16px; }
+.viz-frame { border: 1px solid var(--rule); border-radius: 6px; background: var(--raised); padding: 24px; display: grid; gap: 18px; }
+.viz-title { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.bars { display: grid; gap: 14px; }
+.bar-row { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 4.5rem; gap: 14px; align-items: center; }
+.bar-label { font-size: 0.95rem; }
+.bar-track { height: 28px; background: var(--accent-soft); border-radius: 4px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.bar-val { font-family: var(--font-mono); font-size: var(--step-1); color: var(--accent); font-variant-numeric: tabular-nums; }
+.points { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 5px; max-width: 560px; }
+.points span { aspect-ratio: 1; border-radius: 3px; border: 1.5px solid var(--rule); }
+.points span.on { background: var(--accent); border-color: var(--accent); }
+.points-key { color: var(--muted); }
+.points-key b { font-family: var(--font-mono); color: var(--accent); font-size: var(--step-1); font-weight: 500; }
+.tl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 16px; }
+@media (max-width: 680px) { .tl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tl li { position: relative; display: grid; gap: 4px; align-content: start; padding-top: 18px; border-top: 2px solid var(--accent-soft); }
+.tl li::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.tl li:last-child { border-top-color: var(--accent); }
+.tl b { font-weight: 600; line-height: 1.3; }
+.tl span { color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+.ba { display: grid; grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr); gap: 12px; align-items: center; }
+.ba-col { display: grid; gap: 8px; align-content: start; }
+.ba-box { padding: 10px 14px; border-radius: 6px; border: 1px solid var(--rule); font-size: 0.95rem; line-height: 1.4; }
+.ba-before .ba-box { border-style: dashed; color: var(--muted); }
+.ba-after .ba-box { border-color: var(--accent); background: var(--accent-soft); }
+.ba-arrow::before { content: "→"; display: block; text-align: center; font-size: 1.4rem; color: var(--accent); }
+@media (max-width: 680px) {
+  .pair { grid-template-columns: 1fr; }
+  .viz-frame { padding: 18px 16px; }
+  .bar-row { grid-template-columns: minmax(0, 1fr) 4rem; gap: 6px 10px; }
+  .bar-label { grid-column: 1 / -1; }
+  .points { grid-template-columns: repeat(10, minmax(0, 1fr)); max-width: 280px; }
+  .ba { grid-template-columns: 1fr; }
+  .ba-arrow::before { content: "↓"; }
+}
+dialog.lightbox { padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 94vh; overflow: visible; }
+dialog.lightbox::backdrop { background: rgba(22, 12, 17, 0.85); }
+dialog.lightbox img { display: block; max-width: 96vw; max-height: 94vh; width: auto; height: auto; border-radius: 6px; background: #FFFFFF; cursor: zoom-out; }
+dialog.lightbox .mclose { top: -44px; right: 0; color: #FFFFFF; border-color: rgba(255, 255, 255, 0.5); }
 .todo { background: var(--accent-soft); border-left: 2px solid var(--accent); padding: 14px 18px; color: var(--ink); font-size: 0.98rem; max-width: 68ch; }
 .todo b { color: var(--accent); }
 .next { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--rule); display: grid; gap: 6px; }
@@ -298,7 +363,7 @@ footer .wrap { padding-block: 28px; display: flex; justify-content: space-betwee
 
   <section class="section" id="work">
     <div class="wrap">
-      <div class="section-head"><span class="eyebrow">Case studies</span><h2>Selected work</h2></div>
+      <div class="section-head"><span class="eyebrow">Case studies</span><h2>Problems I've solved</h2><p class="lede">A few things I'm proud of, each taken from a fuzzy problem to a shipped solution.</p></div>
       <div class="cards" id="cards"></div>
     </div>
   </section>
@@ -308,12 +373,23 @@ footer .wrap { padding-block: 28px; display: flex; justify-content: space-betwee
       <div>
         <span class="eyebrow">Connect</span>
         <h2 style="margin-top:12px">Let's talk.</h2>
+        <form class="contact-form" id="contact-form" novalidate>
+          <p class="form-lede">Send me a note and I'll get back to you.</p>
+          <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
+          <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
+          <div class="field"><label for="cf-company">Company <span class="opt">optional</span></label><input id="cf-company" name="company" type="text" autocomplete="organization" maxlength="120"></div>
+          <div class="field"><label for="cf-message">Message</label><textarea id="cf-message" name="message" rows="5" required maxlength="5000"></textarea></div>
+          <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn primary send" type="submit"><span>Send message</span><span class="hint">→</span></button>
+          <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
       <div class="actions">
         <a class="btn primary" href="mailto:rosenthal.ben@gmail.com"><span>Email me</span><span class="hint">opens your mail app</span></a>
         <div class="email-row"><code id="email">rosenthal.ben@gmail.com</code><button class="copy" id="copy" type="button">Copy</button></div>
+        <a class="btn" href="https://cal.com/ben-rosenthal/" target="_blank" rel="noopener"><span>Book time with me</span><span class="hint">Cal.com ↗</span></a>
         <a class="btn" href="Benjamin-Rosenthal-Resume.pdf" download><span>Download resume</span><span class="hint">PDF</span></a>
-        <a class="btn" href="https://www.linkedin.com/in/BenjaminARosenthal" target="_blank" rel="noopener"><span>LinkedIn</span><span class="hint">↗</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/ben-rosenthal-atl" target="_blank" rel="noopener"><span>LinkedIn</span><span class="hint">↗</span></a>
       </div>
     </div>
   </section>
@@ -322,6 +398,7 @@ footer .wrap { padding-block: 28px; display: flex; justify-content: space-betwee
 <main id="view-case" class="case" hidden></main>
 
 <dialog class="stop" id="stop-modal" aria-labelledby="stop-modal-title"></dialog>
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot"><button class="mclose" type="button" aria-label="Close">×</button><img alt=""></dialog>
 
 <footer><div class="wrap"><span>© 2026 Benjamin Rosenthal</span><span>Built to WCAG 2.2 AA</span></div></footer>
 
@@ -330,21 +407,32 @@ const CASES = {
   "case-churn": {
     org: "LogicGate", role: "Senior Product Manager", years: "2025 to 2026", pillars: ["AI", "Systems", "Simplify"],
     title: "From a hunch to a board metric",
-    subtitle: "How I used AI to prove our navigation was costing us customers, then shipped the fix to every one of them.",
-    card: "Everyone suspected navigation was driving churn. I proved it with AI, got it adopted as a board metric, and shipped the overhaul.",
-    stats: [["~98%", "adoption across ~420 customer environments within weeks"], ["<½", "of the board's usability-churn cap actually used"], ["15%", "fewer record-page U-turns after launch"]],
+    subtitle: "How I used AI to prove our usability problem was costing us customers, found out why, and shipped the fix to every one of them.",
+    card: "Customers kept telling us the platform was hard to use. I proved it was driving churn, found out why, and shipped the fix to every customer.",
+    stats: [["~98%", "adoption across ~420 customer environments within weeks"], ["Sept", "when we locked in the year's usability-churn goal"], ["20%", "less record hunting among customers who enrolled in the beta"]],
     sections: [
-      ["The problem", ["Across LogicGate, people believed our navigation was frustrating customers enough to make them leave. Nobody could prove it, so the fix kept losing roadmap debates to features with a clearer return."]],
-      ["What I did", [
-        "I used AI to read through a year of renewal-call transcripts and churn reports, pulling usability complaints out of conversations no one had time to review by hand. That tied a real share of the previous year's churn, and a larger share of upcoming renewals, to navigation friction.",
-        "I modeled what better navigation could recover and proposed a company-wide target. Leadership adopted a cap on usability-related churn as a formally tracked board metric, and it became my squad's top business goal.",
-        "Then we built it: a product-wide information architecture (IA) overhaul with new sidebar navigation, global search, and simpler submissions.",
-        "The hardest call was shipping before customization was ready. Some customers would want to tailor the sidebar, and waiting would have been safer. But UX Reimagined had taught me that if adopting a feature takes work, customers push back. So we built one design that worked for every customer with no configuration, and turned it on by default, with kill switches as a safety net. I also wrote my own weekly audit across every customer environment so we could see adoption instead of guessing."
+      ["The problem", [
+        "We kept hearing the same thing from customers: Risk Cloud is hard to use. That's vague feedback, and vague problems lose roadmap debates to features with a clearer return.",
+        "I had a hunch it went deeper than navigation, into information architecture (IA). Things were hard to find, and customers didn't have a clear mental model of how the platform fit together."
       ]],
+      ["What I did", { intro: [
+        "First, I had to prove the problem was real. I used AI to read through a year of renewal-call transcripts and churn reports, pulling usability complaints out of conversations no one had time to review by hand. That tied a real share of the previous year's churn, and a larger share of upcoming renewals, to usability.",
+        "I modeled what fixing it could recover and proposed a company-wide target. Leadership adopted a cap on usability-related churn as a formally tracked board metric, and it became my squad's top business goal.",
+        "Then I had to find out why. In user interviews, three problems came up again and again: it was hard to find things, it wasn't clear how objects in the platform related to each other, and after finishing a task, people didn't know what to do next. Those findings led to four features:"
+      ], list: [
+        "A home screen that greets people with everything on their to-do list, so they know what to do the moment they log in.",
+        "A submission receipt that summarizes what someone just submitted and offers two next steps: the next task, or back to the home screen.",
+        "Side panel navigation, modeled on the way Slack organizes workspaces and channels.",
+        "Global search, which became one of the most used features in the platform."
+      ], outro: [
+        "The hardest part was adoption. Customers worried the new experience would take extra work to configure for their environment. So we built a field for every setting and used AI to fill each one with sensible defaults. When the feature turned on, the environment already looked fully configured, and admins could change anything they wanted. Because nothing needed setup, we could turn it on by default, with kill switches as a safety net. I also wrote my own weekly audit across every customer environment so we could see adoption instead of guessing."
+      ] }],
       ["Results", { list: [
         "About 98% adoption across roughly 420 customer environments within weeks of launch.",
-        "Confirmed usability-related churn came in under half of the board's cap.",
-        "Record-page U-turns dropped 15%, saving customers hours each month.",
+        "Record hunting, the visits to list, report, and queue pages people browse just to find a record, fell 6% for customers after they received the side panel navigation.",
+        "Among customers who enrolled in the beta, record hunting fell 20%.",
+        "By September, we had retained enough customers to lock in our annual goal for usability-related churn.",
+        "Record-page U-turns dropped 15%, saving our customer base hours each month.",
         "Linked-submission completion rose from 49% to 56%, and reports built only to find records fell 35%.",
         "We beat our retention target for at-risk renewals by about 45%."
       ]}],
@@ -352,7 +440,14 @@ const CASES = {
         "I'd plan the end state at launch. With adoption near 99%, the last few holdout accounts, and the feature flags they kept alive, became their own cleanup project: personal outreach, a customization roadmap, and a deprecation timeline. Had I set that plan on day one, everyone would have known when the old navigation was going away, and the codebase would have been simpler sooner."
       ]]
     ],
-    slot: "Screenshot slot: new sidebar navigation, demo environment with fake data"
+    visuals: [
+      { at: "What I did", type: "slot", label: "the home screen with a to-do list, demo environment with fake data" },
+      { at: "What I did", type: "shot", src: "screenshots/uxri-receipt.png", w: 1634, h: 892, alt: "Submission receipt banner with Back to previous and Next assessment buttons", caption: "The submission receipt tells people what to do next instead of leaving them wondering.", source: "LogicGate Help Center" },
+      { at: "What I did", type: "slot", label: "the side panel navigation, demo environment with fake data" },
+      { at: "Results", type: "bars", title: "Drop in record hunting", label: "Bar chart: record hunting fell 6% for customers with the side panel navigation, and 20% for customers in the beta.",
+        rows: [{ label: "Customers with the side panel", value: 6, display: "−6%" }, { label: "Customers in the beta", value: 20, display: "−20%" }],
+        caption: "Record hunting counts visits to the list, report, and queue pages people browse just to find a record.", source: "LogicGate product analytics" }
+    ]
   },
   "case-uxri": {
     org: "LogicGate", role: "Senior Product Manager", years: "2023 to 2026", pillars: ["Simplify"],
@@ -362,13 +457,14 @@ const CASES = {
     stats: [["+19 pts", "end-user NPS (−30 to −11), from people who only log in when they have to"], [">80%", "of end users rated the new form easy or very easy"], ["14%", "faster for end users to complete a record"]],
     sections: [
       ["The problem", [
-        "Risk Cloud was built for the administrators who configure it. They gave us a Net Promoter Score (NPS) of +50. End users gave us −30.",
-        "End users are the employees asked to fill out an assessment or answer a questionnaire a few times a year. They don't want to be in the platform at all, yet they made up most of its usage. When they struggled, the program their administrator was running stalled, and that put the whole account at risk."
+        "When Risk Cloud was first built, it was built for the people who run compliance programs. They gave us a strong Net Promoter Score (NPS) of +50.",
+        "As LogicGate started selling to larger organizations, the number of people who had to log in to contribute ballooned. Today about 60% of the people who use Risk Cloud log in once a month or less. Their real job has nothing to do with compliance, but the compliance program can't run without them. We were asking them to do something they didn't want to do, so we had to make it as easy as possible.",
+        "When this project started, those end users gave us an NPS of −30."
       ]],
       ["What I did", [
         "I wrote the strategy and grounded it in about a year of user research. In October 2023 we launched the first version of the reimagined record page: a single-column layout, a navigation panel with progress indicators, and comments beside the form instead of buried below it.",
-        "Then I kept shipping. Guided completion jumps people to the next required field. Guidance sits next to the field it explains. Progress counts the linked records you still owe. A submission receipt tells you where to go next instead of dropping you on a home screen. A shareable link lets someone start a record without ever learning to navigate the platform.",
-        "Power users needed care too, since they were the ones being asked to change. I gave them multi-column views for reference data and builder tools like step preview, and I owned change management: an early adopter program, plus the talk tracks and playbook account teams used with customers who pushed back."
+        "Then I kept shipping. Guided completion jumps people to the next required field. Guidance sits next to the field it explains. Progress counts the linked records you still owe. A shareable link lets someone start a record without ever learning to navigate the platform.",
+        "The administrators who run these programs had to change too, so I owned change management. I ran an early adopter program, gave administrators enablement tools to roll the new experience out to their own users, and gave our customer-facing teams the talk tracks and playbook they used with customers who pushed back."
       ]],
       ["Results", { list: [
         "End-user NPS rose 19 points, from −30 to −11, among a group that would rather not use the product at all.",
@@ -382,16 +478,18 @@ const CASES = {
         "What I took away: a feature has to be easy to adopt. If turning it on is a project, customers will push back no matter how much better it is. That lesson is why the navigation overhaul I led later shipped on by default."
       ]]
     ],
-    slot: "Screenshot slot: record page before and after, demo data",
-    shots: [
-      { src: "screenshots/uxri-overview.png", w: 2880, h: 1844, alt: "Reimagined record page with a progress bar, a section outline with required-field counts, and a single-column form", caption: "The reimagined record page: one column, an outline that tracks required fields, and guidance beside the form." },
-      { src: "screenshots/uxri-receipt.png", w: 1634, h: 892, alt: "Submission receipt banner with Back to previous and Next assessment buttons", caption: "The submission receipt (2026) tells people what to do next instead of dropping them on a home screen." }
+    visuals: [
+      { at: "What I did", type: "pair", items: [
+          { tag: "Before", type: "slot", label: "the old record page, demo data" },
+          { tag: "After", type: "shot", src: "screenshots/uxri-overview.png", w: 2880, h: 1844, alt: "Reimagined record page with a progress bar, a section outline with required-field counts, and a single-column form" }
+        ], caption: "The reimagined record page: one column, an outline that tracks required fields, and guidance beside the form.", source: "LogicGate Help Center" },
+      { at: "What I did", type: "shot", src: "screenshots/uxri-guided.png", w: 2248, h: 1510, alt: "Form section with an arrow marking the next required question", caption: "Guided completion jumps people straight to the next required field.", source: "LogicGate Help Center" }
     ]
   },
   "case-athena": {
     org: "OneTrust", role: "Product Manager → Group Product Manager", years: "2020 to 2022", pillars: ["Systems", "AI"],
     title: "Test once, comply many",
-    subtitle: "Building a shared platform other teams chose to adopt, and the vision that got me promoted.",
+    subtitle: "Building a shared platform other product teams chose to adopt, and the vision that got me promoted.",
     card: "A shared data model and AI crosswalk that other product teams adopted by choice. The merge I proposed is how the product ships today.",
     stats: [["97 → 23", "days, median customer time-to-compliance"], ["3 wk → 1 day", "to ship a compliance content update"], ["~2 yrs", "early promotion to Group Product Manager"]],
     sections: [
@@ -406,51 +504,98 @@ const CASES = {
       ]],
       ["Results", { list: ["Median time-to-compliance fell from 97 days to about 23.", "Content updates went from three weeks to same-day.", "I was promoted to Group PM, leading three products and two product managers. The merge I proposed is how OneTrust markets Athena today."] }],
       ["What I'd do differently", [
-        "I'd plan the content alongside the platform. Some teams wanted to move onto the shared model but couldn't, because the content they needed didn't exist yet. The technology was ready before the content was, so I'd fund content work from the start instead of treating it as each team's problem."
+        "I'd bring the other product teams in earlier. I treated them as stakeholders to win over, when I should have treated them as customers and built the platform with them from the start."
       ]]
     ],
-    slot: "Diagram slot: redrawn shared data model and content pipeline"
+    visuals: [
+      { at: "The problem", type: "ba", title: "From separate content to one shared model", label: "Diagram: before, each OneTrust product kept its own content and terms. After, every product shared one data model, with a content pipeline and an AI crosswalk on top.",
+        before: ["Before", ["Privacy product: its own content, says \"region\"", "GRC product: its own content, says \"country\"", "Acquired products: their own content", "New regulations wait for the next code release"]],
+        after: ["After", ["One shared data model and set of terms for every product", "Content pipeline: updates ship same-day, no code release", "AI crosswalk: test once, comply many"]],
+        source: "Diagram by me" }
+    ]
   },
   "case-dataguidance": {
     org: "OneTrust", role: "Product Manager", years: "2021 to 2022", pillars: ["Systems"],
     title: "Turning around a team without direction",
-    subtitle: "Getting a stalled team shipping again, then turning a static library into a product people pay more for.",
-    card: "Inherited a 12-person team finishing 15% of its sprint. Refocused it, then grew net revenue 35% with a new premium tier.",
-    stats: [["15%", "sprint completion on my first planned sprint"], ["+35%", "net ARR in nine months"], ["+34%", "trial signups after the freemium redesign"]],
+    subtitle: "Taking a team of 12 developers from shipping 15% of each sprint to shipping reliably, by giving it focus instead of more work.",
+    card: "Inherited 12 developers with no clear priorities, shipping 15% of each sprint. Focus had them shipping reliably within a couple of months.",
+    stats: [["6 of 40", "story points shipped in the sprint before I took over"], ["12", "developers with no clear priorities"], ["~2 mo", "to finishing sprints reliably"]],
     sections: [
-      ["The problem", ["I inherited a 12-person regulatory-research team whose previous lead had left. Sprints were full of bugs and spikes, and my first fully planned sprint delivered 6 of 40 points."]],
+      ["The problem", [
+        "I inherited a team of 12 developers who built and maintained DataGuidance, a regulatory research tool. It was essentially a blog running on Drupal: lawyers wrote the content, and it was pushed out to readers. Until I arrived, the team was run by a product marketing manager.",
+        "The developers were splitting their time between fixing bugs, researching new ideas, investigating features, and upgrading the site off Drupal 7, which was supposedly about to reach end of life. Nobody was clear on priorities, and there was no strategic vision. The sprint right before I took over shipped 6 of 40 story points, and that was normal."
+      ]],
       ["What I did", [
         "I cut sprint scope, made each developer's priorities explicit, tied them to product goals, and split the team into two focused groups.",
-        "The hardest call was the platform upgrade. The team had been grinding on a website framework migration nobody could justify, and the old version's end-of-life date kept slipping. I skipped a version, aimed for the newer target, and moved the work to a slow lane so most of our capacity went to features customers would pay for. I expected pushback. Instead, the team was relieved to finally have clear priorities.",
-        "Then I interviewed power users, built five interactive research tools, packaged them as a new premium tier, and replaced the hard paywall with a free trial and a soft preview."
+        "The hardest call was the platform upgrade. It was hard to justify, because it had no clear business value, and the target kept moving: we were still working toward Drupal 8 when Drupal 9 shipped. I skipped a version, aimed for Drupal 9, and moved the work to a slow lane so most of our capacity went to work customers would pay for. I expected pushback. Instead, the team was relieved to finally have clear priorities."
       ]],
-      ["Results", { list: ["The team went from 15% sprint completion to finishing sprints reliably within a couple of months.", "Net annual recurring revenue (ARR) grew 35% and annual churn fell to 7% of ARR in nine months.", "The new premium tier brought in more than 50 new licenses and 250 upgrades.", "Trial signups rose 34%."] }],
+      ["Results", { list: ["The team went from shipping about 15% of each sprint to finishing sprints reliably within a couple of months.", "With capacity freed from the migration, the team could build the premium tools that turned the blog into a product."] }],
       ["What I'd do differently", [
-        "My biggest regret here was a feature, not the turnaround. A cofounder, who is still an executive at the company, heard from one influential customer that it would be great to have a shared space where a compliance team could discuss regulatory changes, and pushed us to build it. I put real developer time into it without validating the idea myself.",
+        "I'd spend even less time on the upgrade. Drupal 7's end of life kept getting pushed back, so the deadline that drove the migration never arrived while I was there. That time could have gone to work customers were asking for."
+      ]]
+    ],
+    visuals: [
+      { at: "The problem", type: "points", done: 6, total: 40, title: "The sprint before I took over", label: "Chart: 6 of 40 story points shipped in the sprint before I took over.", source: "DataGuidance sprint data" }
+    ]
+  },
+  "case-dg-pricing": {
+    org: "OneTrust", role: "Product Manager", years: "2021 to 2022", pillars: ["Systems"],
+    title: "From blog to product",
+    subtitle: "Turning a regulatory research blog into a product people pay more for, with a premium tier, a free trial, and self-serve buying.",
+    card: "Power-user interviews led me to a new All-Access tier and a self-serve trial. It brought in 50+ new licenses and 250 upgrades, and net ARR grew 35%.",
+    stats: [["+35%", "net ARR in nine months"], ["250", "upgrades to the new All-Access tier"], ["+34%", "trial signups after the freemium redesign"]],
+    sections: [
+      ["The problem", ["DataGuidance was essentially a blog. Lawyers published regulatory research behind a hard paywall: you paid, or you saw nothing. There was nothing to upgrade to, prospects couldn't see what they'd get before buying, and much of getting a customer set up was done by hand."]],
+      ["What I did", [
+        "Once the team was shipping again, I interviewed power users about how they used the research. Their feedback shaped five interactive research tools, including an Enforcement Tracker and Retention Schedules.",
+        "I proposed packaging those tools as a new All-Access pricing tier, a revenue stream on top of the existing subscription.",
+        "To bring more people in the door, I replaced the hard paywall with a free trial and a soft preview of premium content, and added e-commerce so people could start a trial or buy on their own, with the steps we used to do by hand automated."
+      ]],
+      ["Results", { list: ["The All-Access tier brought in more than 50 new licenses and 250 upgrades.", "Net annual recurring revenue (ARR) grew 35% and annual churn fell to 7% of ARR in nine months.", "Weekly trial requests rose 34%."] }],
+      ["What I'd do differently", [
+        "My biggest regret here was a feature. A cofounder, who is still an executive at the company, heard from one influential customer that it would be great to have a shared space where a compliance team could discuss regulatory changes, and pushed us to build it. I put real developer time into it without validating the idea myself.",
         "It launched to almost no usage. People already discuss their work in Slack and email, and nobody wanted another place to do it. I should have tested the idea with users first and taken that evidence back to the executive before committing the team."
       ]]
     ],
-    slot: "Screenshot slot: interactive regulatory comparison tool, public marketing image"
+    visuals: [
+      { at: "What I did", type: "ba", title: "From blog to product", label: "Diagram: before, a hard paywall and one subscription with setup done by hand. After, a free trial and preview, the subscription, an All-Access tier with five research tools, and self-serve buying.",
+        before: ["Before", ["Hard paywall: pay, or see nothing", "One subscription, nothing to upgrade to", "Trials and setup done by hand"]],
+        after: ["After", ["Free trial and a soft preview of premium content", "Subscription for the research", "All-Access tier: five interactive tools, like the Enforcement Tracker", "Self-serve e-commerce for trials and purchases"]],
+        source: "Diagram by me" },
+      { at: "What I did", type: "slot", label: "a public marketing image of the DataGuidance research tools" }
+    ]
   },
   "case-spark": {
     org: "LogicGate", role: "Senior Product Manager", years: "2025 to 2026", pillars: ["AI", "Systems"],
     title: "Winning hearts and minds for AI adoption",
-    subtitle: "AI adoption turned out to be a buy-in problem, not a technology problem. Here is the playbook I used.",
-    card: "From one engineer's feature-in-a-day to a company-wide AI chapter, using a five-part buy-in framework I call SPARK.",
+    subtitle: "AI adoption turned out to be a buy-in problem, not a technology problem. Here's how it spread from one developer to the whole team.",
+    card: "From one developer's experiment to an engineering team that all uses Claude Code, by winning over skeptics one step at a time.",
     stats: [["40+", "people at the first AI coding hackathon"], ["4 in 3 hrs", "shippable features from 7 teams"], ["3", "hackathon features since productized"]],
     sections: [
       ["The problem", ["Leadership, engineering, IT, and finance all had reasons to wait on AI tools. Whether AI lives up to the hype or not, people still have to change how they work, and that part is about buy-in."]],
-      ["What I did", ["I organized the work around five moves I call SPARK. Start small: one engineer built a feature in a day, and that win earned the next ask. Play: I ran an onsite hackathon where seven teams built four shippable features in three hours. Allies: I built support up, down, and across, including IT and finance. Reframe: AI removes blockers, not jobs; we once killed a feature idea in half a day instead of a quarter. Keep skeptics close: when I pushed too hard, our VP of Engineering and that same engineer brought it back to reality, and their buy-in earned credibility with everyone else."]],
-      ["Results", { list: ["The org's first AI coding hackathon, with 40+ participants.", "Three hackathon features became product features, including one shipped to every customer.", "AI-assisted development moved from experiment to sprint work, with a dedicated AI chapter."] }],
+      ["What I did", { intro: [
+        "I'd been reading about how much AI coding tools could speed up development, so I asked one developer to test one out. They built a feature in a day.",
+        "That was the easy part. Most engineers didn't believe AI coding was a viable tool, and leadership, IT, and finance each had their own reasons to wait. Over the next 12 months, I:"
+      ], list: [
+        "Ran the company's first AI coding hackathon: 40+ people on seven teams built four shippable features in three hours.",
+        "Built support up, down, and across the company, including IT and finance, so the tools could be approved and paid for.",
+        "Reframed the pitch: AI removes blockers, not jobs. We once killed a feature idea in half a day instead of a quarter.",
+        "Kept skeptics close. When I pushed too hard, our VP of Engineering and that first developer brought it back to reality, and their buy-in earned credibility with everyone else."
+      ] }],
+      ["Results", { list: ["The org's first AI coding hackathon, with 40+ participants.", "Three hackathon features became product features, including one shipped to every customer.", "AI-assisted development moved from experiment to sprint work, with a dedicated AI chapter.", "Today the whole engineering team uses Claude Code. The next step is a bigger shift in mindset, toward a software factory model."] }],
       ["What I'd do differently", [
         "Early on, after my first real taste of AI coding tools, I assumed everyone would be as bought in as I was. I proposed some pretty extreme process changes and met a lot of pushback.",
         "That's when I learned you can't take someone else's process and lay it on top of your organization. You have to build one that works with your own tools and your own people."
       ]]
     ],
-    slot: "Diagram slot: the SPARK framework and the adoption snowball"
+    visuals: [
+      { at: "What I did", type: "timeline", title: "How adoption spread over 12 months", label: "Timeline: one developer's test, pushback from skeptics, the first AI coding hackathon, IT and finance on board, three features in the product, and the whole engineering team on Claude Code.",
+        steps: [["One developer tests it", "A feature built in a day"], ["Skeptics push back", "Most engineers doubt it's viable"], ["First AI hackathon", "40+ people, 4 features in 3 hours"], ["IT and finance on board", "Tools approved and paid for"], ["Into the product", "3 hackathon features shipped"], ["Whole team on Claude Code", "Next: a software factory model"]],
+        source: "Diagram by me" }
+    ]
   }
 };
-const ORDER = ["case-churn", "case-uxri", "case-athena", "case-dataguidance", "case-spark"];
+const ORDER = ["case-churn", "case-uxri", "case-spark", "case-athena", "case-dataguidance", "case-dg-pricing"];
 
 const STOPS = [
   { years: "Graduated 2013", org: "Virginia Tech", title: "BS, Mechanical Engineering", lesson: "Think in systems.", brand: ["#8B1F41", "#FFFFFF", "#E5751F"], logo: "logos/virginiatech.jpg", school: true,
@@ -472,22 +617,29 @@ const STOPS = [
     did: "Went back to school to move from implementing other people's solutions to shaping my own, and tried product, investing, and marketing along the way.", cases: [],
     more: {
       whyHead: "Why an MBA",
-      why:"I loved my time at Manhattan Associates, but as a consultant I couldn't shape the solution. My job was to implement what customers asked for, and I wanted to be the one deciding what to build. An MBA was my way to pivot into a more strategic role and learn how the whole business works.",
-      did: "Business school was my chance to try on different jobs before committing to one, so I did:",
+      why: "I loved my time at Manhattan Associates, but as a consultant I could only deliver what each customer had already decided to build. I often saw ways the work could go further, but strategic change had to come from the customer, not from us. I wanted to understand the business side well enough to help shape those decisions earlier, and an MBA was my way to pivot into a more strategic role and learn how the whole business works.",
+      did: "I used business school to explore a few different paths in tech before choosing one:",
       list: [
         "Product management intern at ADP, the payroll and HR software company, where I designed a chatbot to automate three repetitive support tasks, projected to save the department $6M a year.",
         "Sourcing associate for Techstars, researching early-stage startups that could warrant angel investment.",
         "Product marketing intern at Roadie, a delivery startup later acquired by UPS, where I built the go-to-market plan for DASH, a new same-day delivery offering with Delta.",
         "Director of Product Operations for Bits of Good, Georgia Tech's Hack4Impact chapter, where students build free software for nonprofits."
       ],
-      learned: "The business lens. Working inside a large enterprise, an investor, and a startup gave me a well-rounded view of the tech industry. Engineering and consulting taught me how things work; the MBA taught me why a company should care, and I still tie every product decision to revenue, retention, or strategy."
+      after: "Working inside a large enterprise, a tech accelerator, and a startup gave me a well-rounded view of the tech space.",
+      learned: "The business lens. Engineering and consulting taught me how things work; the MBA taught me why a company should care, and I still tie every product decision to revenue, retention, or strategy."
     } },
   { years: "2020 – 2022", org: "OneTrust", title: "Product Manager → Group Product Manager", lesson: "Focus fixes teams.", brand: ["#6CEFAD", "#010100", "#010100"], logo: "logos/onetrust.jpg",
-    did: "Ran four product areas and was promoted about two years early to lead three products and two product managers. A stalled team taught me that clear priorities beat more effort.", cases: ["case-athena", "case-dataguidance"],
+    did: "Ran four product areas and was promoted about two years early to lead three products and two product managers. A stalled team taught me that clear priorities beat more effort.", cases: ["case-athena", "case-dataguidance", "case-dg-pricing"],
     more: {
       company: "OneTrust makes privacy, security, and compliance software used by companies around the world.",
-      did: "I joined on the day OneTrust acquired a data-discovery startup, integrated its team and product, and grew its paying customers from 6 to 22 in five months. When we needed to discover unstructured data too, I evaluated five acquisition targets and recommended building it ourselves instead. I then ran Athena, the AI and automation engine shared across OneTrust's products, and took over DataGuidance, a regulatory research product with a team that had lost its direction. About two years in, I was promoted to Group Product Manager, leading three products and two product managers. Along the way I earned the IAPP's CIPP/E and CIPM privacy certifications and became a Certified Scrum Product Owner (CSPO).",
-      learned: "Focus fixes teams. My first planned sprint on DataGuidance finished 15% of its work. Nobody needed to work harder; they needed fewer, clearer priorities tied to goals they understood. Within a couple of months the same people were shipping reliably."
+      did: "On my first day at OneTrust, the company announced it was acquiring Integris, a data discovery startup. Over the next two years I worked on three products:",
+      list: [
+        { head: "Data Discovery", text: "Integrated Integris, the data discovery startup OneTrust acquired, into OneTrust's team and product, and grew paying customers from 6 to 22 in six months. When we needed to discover unstructured data too, I evaluated five acquisition targets and recommended building it ourselves." },
+        { head: "DataGuidance", text: "Took over a regulatory research product whose team had lost its direction.", cases: ["case-dataguidance", "case-dg-pricing"] },
+        { head: "Athena", text: "Ran the AI and automation engine shared across OneTrust's products.", cases: ["case-athena"] }
+      ],
+      after: "I was promoted to Group Product Manager about two years ahead of the usual path, leading three products and two product managers. Along the way I earned the IAPP's CIPP/E and CIPM privacy certifications and became a Certified Scrum Product Owner (CSPO).",
+      learned: "Focus fixes teams. Before I joined DataGuidance, the team was finishing about 15% of each sprint. Nobody needed to work harder; they needed fewer, clearer priorities tied to goals they understood. Within a couple of months the same people were shipping reliably."
     } },
   { years: "2022 – now", org: "LogicGate", title: "Senior Product Manager, End User Experience", lesson: "Adoption is the job.", brand: ["#0127D6", "#FFFFFF", "#D8E7FF"], logo: "logos/logicgate.jpg",
     did: "Lead the experience for the people who use a governance, risk, and compliance platform every day, from the record-page redesign to a product-wide navigation overhaul and the company's move to AI.", cases: ["case-churn", "case-uxri", "case-spark"],
@@ -572,20 +724,36 @@ document.getElementById("cards").innerHTML = ORDER.map((id, i) => {
 // Case view
 const home = document.getElementById("view-home");
 const caseView = document.getElementById("view-case");
+// Case-study visuals. Each one sits at the end of the section it supports (`at`), and says where it came from.
+// Slots mark screenshots still to be taken; they show in previews and local builds, never on the live domain.
+const DRAFT = !/(^|\.)benjamin-rosenthal\.com$/.test(location.hostname);
+const cap = v => v.caption || v.source ? `<figcaption>${esc(v.caption || "")}${v.source ? ` <span class="src">Source: ${esc(v.source)}</span>` : ""}</figcaption>` : "";
+function shotImg(s) {
+  if (s.type === "slot") return DRAFT ? `<div class="slot">Screenshot needed: ${esc(s.label)}</div>` : "";
+  return `<button class="zoom" type="button" aria-label="Enlarge: ${esc(s.alt)}"><img src="${esc(s.src)}" width="${s.w}" height="${s.h}" alt="${esc(s.alt)}" loading="lazy"></button>`;
+}
+const VIZ = {
+  bars: v => { const max = Math.max(...v.rows.map(r => r.value)); return `<div class="bars">${v.rows.map(r => `<div class="bar-row"><span class="bar-label">${esc(r.label)}</span><span class="bar-track"><span class="bar-fill" style="width:${(r.value / max * 100).toFixed(1)}%"></span></span><span class="bar-val">${esc(r.display)}</span></div>`).join("")}</div>`; },
+  points: v => `<div class="points" aria-hidden="true">${Array.from({ length: v.total }, (_, k) => `<span class="${k < v.done ? "on" : ""}"></span>`).join("")}</div><p class="points-key"><b>${v.done}</b> of ${v.total} story points shipped</p>`,
+  timeline: v => `<ol class="tl">${v.steps.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join("")}</ol>`,
+  ba: v => { const col = (t, items, cls) => `<div class="ba-col ${cls}"><span class="eyebrow">${esc(t)}</span>${items.map(x => `<div class="ba-box">${esc(x)}</div>`).join("")}</div>`; return `<div class="ba">${col(v.before[0], v.before[1], "ba-before")}<span class="ba-arrow" aria-hidden="true"></span>${col(v.after[0], v.after[1], "ba-after")}</div>`; }
+};
+function visualHTML(v) {
+  if (v.type === "shot" || v.type === "slot") { const img = shotImg(v); return img ? `<figure class="viz shot">${img}${v.type === "shot" ? cap(v) : ""}</figure>` : ""; }
+  if (v.type === "pair") { const imgs = v.items.map(x => { const i = shotImg(x); return i ? `<div class="pair-item"><span class="eyebrow">${esc(x.tag)}</span>${i}</div>` : ""; }).join(""); return `<figure class="viz shot"><div class="pair">${imgs}</div>${cap(v)}</figure>`; }
+  return `<figure class="viz"><div class="viz-frame" role="img" aria-label="${esc(v.label)}"><p class="viz-title">${esc(v.title)}</p>${VIZ[v.type](v)}</div>${cap(v)}</figure>`;
+}
 function renderCase(id) {
   const c = CASES[id];
   const nextId = ORDER[(ORDER.indexOf(id) + 1) % ORDER.length];
   const body = c.sections.map(([h, v]) => {
     let inner;
     if (Array.isArray(v)) inner = v.map(p => `<p>${esc(p)}</p>`).join("");
-    else if (v.list) inner = `<ul>${v.list.map(li => `<li>${esc(li)}</li>`).join("")}</ul>`;
+    else if (v.list) inner = (v.intro || []).map(p => `<p>${esc(p)}</p>`).join("") + `<ul>${v.list.map(li => `<li>${esc(li)}</li>`).join("")}</ul>` + (v.outro || []).map(p => `<p>${esc(p)}</p>`).join("");
     else inner = `<p class="todo"><b>Placeholder.</b> ${esc(v.todo)}</p>`;
-    return `<section><h2>${esc(h)}</h2>${inner}</section>`;
+    const vis = (c.visuals || []).filter(x => x.at === h).map(visualHTML).join("");
+    return `<section><h2>${esc(h)}</h2>${inner}${vis}</section>`;
   });
-  const visual = c.shots
-    ? c.shots.map(s => `<figure class="shot"><img src="${esc(s.src)}" width="${s.w}" height="${s.h}" alt="${esc(s.alt)}" loading="lazy"><figcaption>${esc(s.caption)} <span class="src">Source: LogicGate Help Center</span></figcaption></figure>`).join("")
-    : "";
-  body.splice(2, 0, visual);
   caseView.innerHTML = `<div class="wrap">
     <a class="back" href="#work">← All work</a>
     <span class="eyebrow">${esc(c.org)} · ${esc(c.role)} · ${esc(c.years)}</span>
@@ -633,6 +801,12 @@ spy();
 
 // Journey detail modal
 const modal = document.getElementById("stop-modal");
+// A modal bullet is plain text, or { head, text, cases } where cases link to case studies.
+function listItem(x) {
+  if (typeof x === "string") return `<li>${esc(x)}</li>`;
+  const links = (x.cases || []).map(id => `<a href="#${id}">${esc(CASES[id].title)} →</a>`).join("");
+  return `<li><b>${esc(x.head)}:</b> ${esc(x.text)}${links ? `<span class="mlinks">${links}</span>` : ""}</li>`;
+}
 function openStop(i) {
   const s = STOPS[i], m = s.more;
   modal.setAttribute("style", brandVars(s));
@@ -645,13 +819,20 @@ function openStop(i) {
     <div class="mbody">
       ${m.company ? `<section><h4>The company</h4><p>${esc(m.company)}</p></section>` : ""}
       ${m.why ? `<section><h4>${esc(m.whyHead)}</h4><p>${esc(m.why)}</p></section>` : ""}
-      <section><h4>What I did</h4><p>${esc(m.did)}</p>${m.list ? `<ul>${m.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</section>
+      <section><h4>What I did</h4><p>${esc(m.did)}</p>${m.list ? `<ul>${m.list.map(listItem).join("")}</ul>` : ""}${m.after ? `<p>${esc(m.after)}</p>` : ""}</section>
       <section class="mlearn"><h4>What I learned</h4><p>${esc(m.learned)}</p></section>
-      ${s.cases.length ? `<div class="jlinks">${caseLinks(s.cases)}</div>` : ""}
+      ${s.cases.length && !(m.list || []).some(x => x.cases) ? `<div class="jlinks">${caseLinks(s.cases)}</div>` : ""}
     </div>`;
   modal.showModal();
   modal.querySelector(".mclose").focus();
 }
+// Tap a screenshot to see it full size
+const lightbox = document.getElementById("lightbox");
+document.addEventListener("click", e => {
+  const z = e.target.closest(".zoom");
+  if (z) { const img = z.querySelector("img"); const big = lightbox.querySelector("img"); big.src = img.src; big.alt = img.alt; lightbox.showModal(); lightbox.querySelector(".mclose").focus(); return; }
+  if (e.target.closest("#lightbox")) lightbox.close();
+});
 document.addEventListener("click", e => {
   const open = e.target.closest(".jopen");
   if (open) { openStop(+open.dataset.i); return; }
@@ -667,6 +848,59 @@ document.getElementById("copy").addEventListener("click", e => {
   const fallback = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById("email")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Selected"; };
   try { navigator.clipboard.writeText(text).then(done, fallback); } catch (_) { fallback(); }
 });
+
+// Contact form: sends through Web3Forms (web3forms.com), which emails each message to the address the key was made with.
+// The key is safe to publish: it can only send mail to that one inbox. Until it is set, the live site hides the form.
+const FORM_KEY = "4985ce9e-1a66-49ba-b2f4-adb17e746aa4";
+(() => {
+  const form = document.getElementById("contact-form");
+  const status = document.getElementById("cf-status");
+  const send = form.querySelector(".send");
+  if (!FORM_KEY) {
+    if (DRAFT) {
+      const note = document.createElement("p");
+      note.className = "form-draft";
+      note.textContent = "Draft only: add the Web3Forms key (FORM_KEY) to turn this form on. Hidden on benjamin-rosenthal.com until then.";
+      form.prepend(note);
+    } else { form.hidden = true; }
+  }
+  const say = (msg, kind) => { status.textContent = msg; status.className = "form-status" + (kind ? " " + kind : ""); };
+  form.addEventListener("input", e => e.target.removeAttribute("aria-invalid"));
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const bad = [...form.querySelectorAll("[required]")].filter(f => !f.checkValidity());
+    form.querySelectorAll("[aria-invalid]").forEach(f => f.removeAttribute("aria-invalid"));
+    if (bad.length) {
+      bad.forEach(f => f.setAttribute("aria-invalid", "true"));
+      bad[0].focus();
+      say(bad.some(f => f.type === "email" && f.value) ? "Please check the email address." : "Please fill in your name, email, and a message.", "err");
+      return;
+    }
+    if (!FORM_KEY) { say("This form isn't connected yet.", "err"); return; }
+    const data = Object.fromEntries(new FormData(form));
+    if (data.botcheck) return;  // honeypot ticked: quietly drop
+    send.disabled = true; say("Sending…");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: FORM_KEY,
+          subject: "Portfolio message from " + data.name,
+          from_name: "benjamin-rosenthal.com",
+          replyto: data.email,
+          name: data.name, email: data.email, company: data.company || "", message: data.message,
+          botcheck: false
+        })
+      });
+      const out = await res.json().catch(() => ({}));
+      if (res.ok && out.success) { form.reset(); say("Thanks! Your message is on its way. I'll reply by email.", "ok"); }
+      else { say("Sorry, that didn't send. Please try again, or use the email link.", "err"); }
+    } catch (_) {
+      say("Sorry, that didn't send. Check your connection and try again, or use the email link.", "err");
+    } finally { send.disabled = false; }
+  });
+})();
 </script>
 
 </body>

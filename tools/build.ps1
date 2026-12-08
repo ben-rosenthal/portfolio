@@ -62,8 +62,7 @@ Copy-Item (Join-Path $root "assets\favicon.svg") $out
 Copy-Item (Join-Path $root "assets\share.png") $out
 Copy-Item (Join-Path $root "assets\Benjamin-Rosenthal-Resume.pdf") $out
 Copy-Item (Join-Path $root "logos") $out -Recurse
-New-Item -ItemType Directory -Force (Join-Path $out "screenshots") | Out-Null
-Copy-Item (Join-Path $root "screenshots\uxri-overview.png"), (Join-Path $root "screenshots\uxri-receipt.png") (Join-Path $out "screenshots")
+Copy-Item (Join-Path $root "screenshots") $out -Recurse
 # GitHub Pages: serve files as-is, and attach the custom domain when one is set.
 [IO.File]::WriteAllText((Join-Path $out ".nojekyll"), "", $utf8)
 if ($base) { [IO.File]::WriteAllText((Join-Path $out "CNAME"), ($base -replace '^https?://', '') + "`n", $utf8) }
