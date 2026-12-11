@@ -187,34 +187,38 @@ dialog.stop::backdrop { background: rgba(22, 12, 17, 0.55); backdrop-filter: blu
 @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } .card.lead { grid-template-columns: 1fr; } }
 
 /* Contact */
-.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 88px); align-items: start; }
 .contact-grid h2 { font-size: var(--step-4); line-height: 1.05; }
-.actions { display: grid; gap: 12px; }
-.btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; border-radius: 6px; border: 1px solid var(--rule); background: var(--raised); color: var(--ink); text-decoration: none; font: inherit; cursor: pointer; text-align: left; }
-.btn:hover { border-color: var(--accent); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--paper); }
-.btn .hint { font-family: var(--font-mono); font-size: 0.78rem; opacity: 0.85; }
-.btn[aria-disabled="true"] { cursor: not-allowed; color: var(--muted); border-style: dashed; }
-.email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 0.95rem; color: var(--muted); }
-.email-row code { user-select: all; color: var(--ink); overflow-wrap: anywhere; }
-.copy { font: inherit; font-size: 0.82rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--rule); background: transparent; color: var(--accent); cursor: pointer; }
-.contact-form { display: grid; gap: 14px; margin-top: 28px; max-width: 520px; }
-.contact-form .form-lede { margin: 0; color: var(--muted); }
-.field { display: grid; gap: 6px; }
-.field label { font-size: 0.92rem; font-weight: 600; }
-.field .opt { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; color: var(--muted); margin-left: 6px; }
-.field input, .field textarea { font: inherit; color: var(--ink); background: var(--raised); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; width: 100%; box-sizing: border-box; }
-.field textarea { resize: vertical; min-height: 120px; }
-.field input:focus-visible, .field textarea:focus-visible { border-color: var(--accent); outline-offset: 1px; }
-.field [aria-invalid="true"] { border-color: var(--signal, #B3261E); }
+.contact-lede { margin: 20px 0 0; font-size: 1.1rem; color: var(--muted); max-width: 32ch; }
+.contact-links { list-style: none; margin: 36px 0 0; padding: 0; border-top: 1px solid var(--rule); max-width: 380px; }
+.contact-links li { border-bottom: 1px solid var(--rule); }
+.contact-links a { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 2px; color: var(--ink); text-decoration: none; }
+.contact-links .hint { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); transition: transform 180ms ease, color 180ms ease; }
+.contact-links a:hover, .contact-links a:hover .hint { color: var(--accent); }
+.contact-links a:hover .hint { transform: translateX(3px); }
+.contact-form { display: grid; gap: 18px; background: var(--raised); border: 1px solid var(--rule); border-radius: 10px; padding: clamp(22px, 3vw, 36px); box-shadow: 0 1px 0 var(--rule), 0 24px 48px -32px rgba(60, 20, 35, 0.35); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field label { font-size: 0.88rem; font-weight: 600; color: var(--ink); }
+.field .opt { font-weight: 400; color: var(--muted); margin-left: 4px; }
+.field .opt::before { content: "("; } .field .opt::after { content: ")"; }
+.field input, .field textarea { font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px; width: 100%; box-sizing: border-box; transition: border-color 150ms ease, background 150ms ease; }
+.field input:hover, .field textarea:hover { border-color: color-mix(in srgb, var(--muted) 45%, var(--rule)); }
+.field input:focus, .field textarea:focus { border-color: var(--accent); background: var(--raised); }
+.field textarea { resize: vertical; min-height: 128px; line-height: 1.5; }
+.field [aria-invalid="true"] { border-color: var(--signal); }
 .contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.contact-form .send { justify-self: start; min-width: 220px; }
-.contact-form .send[disabled] { opacity: 0.6; cursor: progress; }
-.form-status { margin: 0; min-height: 1.4em; font-size: 0.95rem; }
+.form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 4px; }
+.send { font: inherit; font-weight: 600; font-size: 0.98rem; color: var(--paper); background: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 11px 22px; cursor: pointer; transition: filter 150ms ease; }
+.send:hover { filter: brightness(1.12); }
+.send[disabled] { opacity: 0.6; cursor: progress; }
+.form-status { margin: 0; font-size: 0.92rem; }
+.form-status:empty { display: none; }
 .form-status.ok { color: var(--accent); }
-.form-status.err { color: var(--signal, #B3261E); }
+.form-status.err { color: var(--signal); }
 .form-draft { border: 1px dashed var(--rule); border-radius: 6px; padding: 10px 14px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); margin: 0; }
-@media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } .contact-links { max-width: none; } }
+@media (max-width: 520px) { .field-row { grid-template-columns: 1fr; } .send { width: 100%; } }
 
 footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: var(--step--1); }
 footer .wrap { padding-block: 28px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -346,27 +350,29 @@ dialog.lightbox .mclose { top: -44px; right: 0; color: #FFFFFF; border-color: rg
 
   <section class="section" id="contact">
     <div class="wrap contact-grid">
-      <div>
+      <div class="contact-intro">
         <span class="eyebrow">Connect</span>
         <h2 style="margin-top:12px">Let's talk.</h2>
-        <form class="contact-form" id="contact-form" novalidate>
-          <p class="form-lede">Send me a note and I'll get back to you.</p>
+        <p class="contact-lede">Send me a note, or grab time on my calendar.</p>
+        <ul class="contact-links">
+          <li><a href="https://cal.com/ben-rosenthal/" target="_blank" rel="noopener"><span>Book time with me</span><span class="hint">Cal.com ↗</span></a></li>
+          <li><a href="Benjamin-Rosenthal-Resume.pdf" download><span>Download resume</span><span class="hint">PDF ↓</span></a></li>
+          <li><a href="https://www.linkedin.com/in/ben-rosenthal-atl" target="_blank" rel="noopener"><span>LinkedIn</span><span class="hint">↗</span></a></li>
+        </ul>
+      </div>
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="field-row">
           <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
           <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
-          <div class="field"><label for="cf-company">Company <span class="opt">optional</span></label><input id="cf-company" name="company" type="text" autocomplete="organization" maxlength="120"></div>
-          <div class="field"><label for="cf-message">Message</label><textarea id="cf-message" name="message" rows="5" required maxlength="5000"></textarea></div>
-          <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn primary send" type="submit"><span>Send message</span><span class="hint">→</span></button>
+        </div>
+        <div class="field"><label for="cf-company">Company <span class="opt">optional</span></label><input id="cf-company" name="company" type="text" autocomplete="organization" maxlength="120"></div>
+        <div class="field"><label for="cf-message">Message</label><textarea id="cf-message" name="message" rows="4" required maxlength="5000"></textarea></div>
+        <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form-foot">
+          <button class="send" type="submit">Send message</button>
           <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-      <div class="actions">
-        <a class="btn primary" href="mailto:rosenthal.ben@gmail.com"><span>Email me</span><span class="hint">opens your mail app</span></a>
-        <div class="email-row"><code id="email">rosenthal.ben@gmail.com</code><button class="copy" id="copy" type="button">Copy</button></div>
-        <a class="btn" href="https://cal.com/ben-rosenthal/" target="_blank" rel="noopener"><span>Book time with me</span><span class="hint">Cal.com ↗</span></a>
-        <a class="btn" href="Benjamin-Rosenthal-Resume.pdf" download><span>Download resume</span><span class="hint">PDF</span></a>
-        <a class="btn" href="https://www.linkedin.com/in/ben-rosenthal-atl" target="_blank" rel="noopener"><span>LinkedIn</span><span class="hint">↗</span></a>
-      </div>
+        </div>
+      </form>
     </div>
   </section>
 </main>
@@ -815,14 +821,6 @@ document.addEventListener("click", e => {
   if (e.target.closest(".mclose")) { modal.close(); return; }
   if (e.target === modal) modal.close();          // click on the backdrop
   if (e.target.closest("#stop-modal a")) modal.close();  // case-study link: close, then route
-});
-
-// Copy email
-document.getElementById("copy").addEventListener("click", e => {
-  const btn = e.currentTarget, text = document.getElementById("email").textContent;
-  const done = () => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy", 1600); };
-  const fallback = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById("email")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Selected"; };
-  try { navigator.clipboard.writeText(text).then(done, fallback); } catch (_) { fallback(); }
 });
 
 // Contact form: sends through Web3Forms (web3forms.com), which emails each message to the address the key was made with.
