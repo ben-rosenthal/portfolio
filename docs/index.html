@@ -415,7 +415,7 @@ const CASES = {
     title: "From a hunch to a board metric",
     subtitle: "How I used AI to prove our usability problem was costing us customers, found out why, and shipped the fix to every one of them.",
     card: "Customers kept telling us the platform was hard to use. I proved it was driving churn, found out why, and shipped the fix to every customer.",
-    stats: [["~98%", "adoption across ~420 customer environments within weeks"], ["Sept", "when we locked in the year's usability-churn goal"], ["20%", "less record hunting among customers who enrolled in the beta"]],
+    stats: [["~98%", "adoption across ~420 customer environments within weeks"], ["Sept", "when we locked in the year's usability-churn goal"], ["20%", "less record hunting among customers who also adopted the home screen beta"]],
     sections: [
       ["The problem", [
         "We kept hearing the same thing from customers: Risk Cloud is hard to use. That's vague feedback, and vague problems lose roadmap debates to features with a clearer return.",
@@ -436,7 +436,7 @@ const CASES = {
       ["Results", { list: [
         "About 98% adoption across roughly 420 customer environments within weeks of launch.",
         "Record hunting, the visits to list, report, and queue pages people browse just to find a record, fell 6% for customers after they received the side panel navigation.",
-        "Among customers who enrolled in the beta, record hunting fell 20%.",
+        "Among customers who also adopted the home screen beta, record hunting fell 20%.",
         "By September, we had retained enough customers to lock in our annual goal for usability-related churn.",
         "Record-page U-turns dropped 15%, saving our customer base hours each month.",
         "Linked-submission completion rose from 49% to 56%, and reports built only to find records fell 35%.",
@@ -450,8 +450,8 @@ const CASES = {
       { at: "What I did", type: "slot", label: "the home screen with a to-do list, demo environment with fake data" },
       { at: "What I did", type: "shot", src: "screenshots/uxri-receipt.png", w: 1634, h: 892, alt: "Submission receipt banner with Back to previous and Next assessment buttons", caption: "The submission receipt tells people what to do next instead of leaving them wondering.", source: "LogicGate Help Center" },
       { at: "What I did", type: "slot", label: "the side panel navigation, demo environment with fake data" },
-      { at: "Results", type: "bars", title: "Drop in record hunting", label: "Bar chart: record hunting fell 6% for customers with the side panel navigation, and 20% for customers in the beta.",
-        rows: [{ label: "Customers with the side panel", value: 6, display: "−6%" }, { label: "Customers in the beta", value: 20, display: "−20%" }],
+      { at: "Results", type: "bars", title: "Drop in record hunting", label: "Bar chart: record hunting fell 6% for customers with the side panel navigation, and 20% for customers who also adopted the home screen beta.",
+        rows: [{ label: "Customers with the side panel", value: 6, display: "−6%" }, { label: "Side panel + home screen beta", value: 20, display: "−20%" }],
         caption: "Record hunting counts visits to the list, report, and queue pages people browse just to find a record.", source: "LogicGate product analytics" }
     ]
   },
